@@ -1,0 +1,161 @@
+{
+  "name": "FamilyMember",
+  "type": "object",
+  "properties": {
+    "member_id": {
+      "type": "string",
+      "description": "Human-readable reference, e.g. FM-3F9A21C4"
+    },
+    "owner_user_id": {
+      "type": "string",
+      "description": "The app user who added this member"
+    },
+    "group_id": {
+      "type": "string",
+      "description": "The family circle this member belongs to"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Linked TrustCircle account, when the member has one"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "profile_photo": {
+      "type": "string",
+      "description": "Private file uri. Never a public url."
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "other",
+        "prefer_not_to_say"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "purple",
+        "gray"
+      ]
+    },
+    "relationship": {
+      "type": "string",
+      "enum": [
+        "father",
+        "mother",
+        "brother",
+        "sister",
+        "husband",
+        "wife",
+        "son",
+        "daughter",
+        "grandfather",
+        "grandmother",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "blue",
+        "pink",
+        "purple",
+        "purple",
+        "green",
+        "green",
+        "gray",
+        "gray",
+        "gray"
+      ]
+    },
+    "country_code": {
+      "type": "string"
+    },
+    "phone_number": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "emergency_contact": {
+      "type": "string"
+    },
+    "personal_note": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "group_id",
+    "owner_user_id",
+    "full_name",
+    "relationship",
+    "phone_number",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_user_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

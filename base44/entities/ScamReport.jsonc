@@ -1,0 +1,130 @@
+{
+  "name": "ScamReport",
+  "type": "object",
+  "properties": {
+    "report_reference": {
+      "type": "string"
+    },
+    "reporter_id": {
+      "type": "string"
+    },
+    "reporter_name": {
+      "type": "string"
+    },
+    "group_id": {
+      "type": "string"
+    },
+    "group_name": {
+      "type": "string"
+    },
+    "scam_category": {
+      "type": "string",
+      "enum": [
+        "impersonation",
+        "fake_emergency",
+        "suspicious_call",
+        "suspicious_message",
+        "fake_social_account",
+        "account_takeover",
+        "other"
+      ],
+      "enumColors": [
+        "red",
+        "red",
+        "yellow",
+        "yellow",
+        "purple",
+        "purple",
+        "gray"
+      ],
+      "default": "impersonation"
+    },
+    "description": {
+      "type": "string"
+    },
+    "incident_date": {
+      "type": "string"
+    },
+    "related_member_name": {
+      "type": "string"
+    },
+    "evidence_file": {
+      "type": "string",
+      "description": "Private file uri. Never a public url."
+    },
+    "evidence_file_name": {
+      "type": "string"
+    },
+    "report_status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "under_review",
+        "resolved",
+        "closed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "submitted"
+    },
+    "reviewer_id": {
+      "type": "string"
+    },
+    "reviewer_note": {
+      "type": "string"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "reporter_id",
+    "scam_category",
+    "description",
+    "report_status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.reporter_id": "{{user.id}}"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.reporter_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

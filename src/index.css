@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light — #FAFAFA canvas, #171717 ink, amber accent */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+    --navy: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 9%;
+    --primary-hover: 32 95% 44%;
+    --secondary: 48 96% 89%;
+    --secondary-foreground: 26 90% 37%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 48 96% 89%;
+    --accent-foreground: 26 90% 37%;
+    --success: 142 71% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 25 95% 53%;
+    --warning-foreground: 0 0% 9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 83%;
+    --ring: 38 92% 50%;
+    --radius: 0.75rem;
+    --chart-1: 38 92% 50%;
+    --chart-2: 43 96% 56%;
+    --chart-3: 142 71% 36%;
+    --chart-4: 25 95% 53%;
+    --chart-5: 0 72% 51%;
+    --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 48 96% 89%;
+    --sidebar-accent-foreground: 26 90% 37%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 38 92% 50%;
+  }
+
+  .dark {
+    /* Dark — #171717 canvas, #262626 surfaces, same amber accent */
+    --background: 0 0% 9%;
+    --foreground: 0 0% 98%;
+    --navy: 0 0% 98%;
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 0 0% 9%;
+    --primary-hover: 43 96% 56%;
+    --secondary: 38 40% 16%;
+    --secondary-foreground: 43 96% 62%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 38 40% 16%;
+    --accent-foreground: 43 96% 62%;
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 9%;
+    --warning: 25 90% 58%;
+    --warning-foreground: 0 0% 9%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 9%;
+    --border: 0 0% 24%;
+    --input: 0 0% 28%;
+    --ring: 38 92% 50%;
+    --chart-1: 38 92% 50%;
+    --chart-2: 43 96% 56%;
+    --chart-3: 142 60% 45%;
+    --chart-4: 25 90% 58%;
+    --chart-5: 0 72% 58%;
+    --sidebar-background: 0 0% 12%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 38 40% 16%;
+    --sidebar-accent-foreground: 43 96% 62%;
+    --sidebar-border: 0 0% 22%;
+    --sidebar-ring: 38 92% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading text-navy;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply border border-border bg-card/80 backdrop-blur-sm;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-[hsl(var(--warning))] bg-clip-text text-transparent;
+  }
+  .grid-fade {
+    background-image: linear-gradient(to right, hsl(var(--border) / 0.9) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.9) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 72%);
+  }
+  .page-bg {
+    background-color: hsl(var(--background));
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Bridge for the older screens that still use translucent-on-dark utilities.
+   They resolve to tokens, so they follow the light/dark palette instead of
+   disappearing on a light surface. */
+@layer utilities {
+  .border-white\/5,
+  .border-white\/8,
+  .border-white\/10,
+  .border-white\/15 {
+    border-color: hsl(var(--border)) !important;
+  }
+  .bg-white\/5,
+  .bg-white\/8,
+  .bg-white\/10 {
+    background-color: hsl(var(--muted)) !important;
+  }
+  .bg-background\/40,
+  .bg-background\/60,
+  .bg-background\/80,
+  .bg-background\/90,
+  .bg-background\/95,
+  .bg-card\/30,
+  .bg-card\/40,
+  .bg-card\/50,
+  .bg-card\/60,
+  .bg-card\/70,
+  .bg-card\/80,
+  .bg-card\/90,
+  .bg-card\/95 {
+    background-color: hsl(var(--card)) !important;
+  }
+  .text-emerald-200,
+  .text-emerald-300 {
+    color: hsl(var(--success)) !important;
+  }
+  .text-rose-200,
+  .text-rose-300 {
+    color: hsl(var(--destructive)) !important;
+  }
+  .text-amber-200,
+  .text-amber-300 {
+    color: hsl(var(--warning)) !important;
+  }
+  .text-sky-200,
+  .text-sky-300 {
+    color: hsl(var(--primary)) !important;
+  }
+  .bg-emerald-400\/10,
+  .bg-emerald-500\/10 {
+    background-color: hsl(var(--success) / 0.12) !important;
+  }
+  .bg-rose-400\/10,
+  .bg-rose-500\/10 {
+    background-color: hsl(var(--destructive) / 0.12) !important;
+  }
+  .bg-amber-400\/10,
+  .bg-amber-500\/10 {
+    background-color: hsl(var(--warning) / 0.14) !important;
+  }
+  .border-emerald-400\/30,
+  .border-emerald-500\/30 {
+    border-color: hsl(var(--success) / 0.35) !important;
+  }
+  .border-rose-400\/30,
+  .border-rose-500\/30 {
+    border-color: hsl(var(--destructive) / 0.35) !important;
+  }
+  .border-amber-400\/30,
+  .border-amber-500\/30 {
+    border-color: hsl(var(--warning) / 0.38) !important;
+  }
+}
